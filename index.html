@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@700&family=Poppins:wght@500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+height:100vh;
+overflow:hidden;
+background:
+radial-gradient(circle at top, rgba(255,200,200,.35), transparent 45%),
+radial-gradient(circle at bottom, rgba(120,0,0,.45), transparent 55%),
+linear-gradient(145deg,#2b0000,#8b0000,#ff2f68);
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Poppins',sans-serif;
+color:#fff;
+}
+
+/* Roses */
+.rose{
+position:absolute;
+font-size:70px;
+filter:drop-shadow(0 0 12px crimson);
+z-index:10
+}
+.tl{top:15px;left:15px}
+.tr{top:15px;right:15px;transform:scaleX(-1)}
+.bl{bottom:15px;left:15px;transform:rotate(180deg)}
+.br{bottom:15px;right:15px;transform:rotate(180deg) scaleX(-1)}
+
+/* ENVELOPE */
+.envelope-wrap{
+position:absolute;
+width:320px;
+height:220px;
+z-index:20;
+cursor:pointer;
+}
+
+.envelope{
+width:100%;
+height:100%;
+position:relative;
+background:#c0392b;
+border-radius:0 0 15px 15px;
+overflow:hidden;
+}
+
+.flap{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#e74c3c;
+clip-path:polygon(0 0,100% 0,50% 55%);
+transform-origin:top;
+transition:1.6s ease;
+}
+
+.letter{
+position:absolute;
+width:90%;
+height:80%;
+background:#fff;
+top:100%;
+left:5%;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#c0392b;
+font-family:'Dancing Script',cursive;
+font-size:2.2rem;
+transition:1.6s ease;
+}
+
+/* Open state */
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+.envelope.open .letter{
+top:10%;
+}
+
+.hint{
+margin-top:15px;
+font-size:1rem;
+opacity:.8;
+}
+
+/* MAIN CONTENT */
+.container{
+text-align:center;
+z-index:5;
+opacity:0;
+pointer-events:none;
+transition:1s ease;
+}
+
+/* Signature */
+#signature{
+font-family:'Dancing Script',cursive;
+font-size:4.2rem;
+letter-spacing:4px;
+text-shadow:0 0 35px #fff;
+min-height:90px;
+}
+
+.subtitle{
+font-family:'Playfair Display',serif;
+font-size:2rem;
+margin-top:10px;
+}
+
+.question{
+font-size:1.6rem;
+margin:30px 0 45px;
+}
+
+/* Buttons */
+.buttons{
+position:relative;
+height:170px;
+width:320px;
+margin:auto;
+}
+
+button{
+padding:16px 45px;
+font-size:1.3rem;
+border:none;
+border-radius:50px;
+cursor:pointer;
+position:absolute;
+transition:.25s ease;
+}
+
+#yes{
+background:linear-gradient(135deg,#2ecc71,#27ae60);
+color:#fff;
+left:0;
+box-shadow:0 0 30px #2ecc71;
+}
+
+#no{
+background:linear-gradient(135deg,#ff3b5c,#ff0033);
+color:#fff;
+right:0;
+box-shadow:0 0 30px #ff0033;
+}
+
+/* Final message */
+.message{
+display:none;
+font-size:2.1rem;
+margin-top:35px;
+font-family:'Playfair Display',serif;
+animation:pop .6s ease forwards;
+}
+
+@keyframes pop{
+from{transform:scale(0);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+
+/* Petals */
+.petal{
+position:absolute;
+font-size:26px;
+animation:fall linear infinite;
+opacity:.9;
+}
+
+@keyframes fall{
+from{transform:translateY(-10vh) rotate(0deg)}
+to{transform:translateY(110vh) rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+
+<div class="rose tl">🌹</div>
+<div class="rose tr">🌹</div>
+<div class="rose bl">🌹</div>
+<div class="rose br">🌹</div>
+
+
+<div class="envelope-wrap" id="envelopeWrap">
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="letter">For You Cutiee❤️</div>
+  </div>
+  <div class="hint">Tap to open 💌</div>
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3f4f6dc2d5.mp3">
+</audio>
+
+<div class="container" id="main">
+  <div id="signature"></div>
+  <div class="subtitle"> 💘</div>
+  <div class="question">Will you be my GirlFriend?</div>
+
+  <div class="buttons">
+    <button id="yes">Yes 💕</button>
+    <button id="no">No 🙃</button>
+  </div>
+
+  <div class="message" id="msg">
+    I don’t need perfect,<br>
+    I just need you ❤️ me & you 🌹<br><br>
+   <!--<b>Ashu ❤️ Payal</b>--> 
+  </div>
+</div>
+
+<script>
+
+const env=document.getElementById("envelope");
+const wrap=document.getElementById("envelopeWrap");
+const main=document.getElementById("main");
+document.querySelector(".letter").innerHTML = "For You Cutiee❤️";
+document.querySelector(".question").innerHTML = "Will you be my Girlfriend? 💖";
+document.getElementById("msg").innerHTML = `
+I don’t need someone perfect…<br>
+I just need you ❤️<br><br>
+And that’s more than enough for me 💞
+`;
+
+wrap.onclick=()=>{
+env.classList.add("open");
+setTimeout(()=>{
+wrap.style.display="none";
+main.style.opacity=1;
+main.style.pointerEvents="auto";
+},1700);
+};
+
+/* Typewriter */
+const sig=document.getElementById("signature");
+const txt="V ❤️ S";let i=0;
+(function type(){
+if(i<txt.length){
+sig.innerHTML+=txt.charAt(i++);
+setTimeout(type,180)}
+})();
+
+/* Petals */
+for(let i=0;i<35;i++){
+let p=document.createElement("div");
+p.className="petal";
+p.innerHTML="🌹";
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=(Math.random()*5+6)+"s";
+document.body.appendChild(p);
+}
+
+/* No button heart path (your original kept) */
+const no=document.getElementById("no");
+const yes=document.getElementById("yes");
+let t=0,speed=.015,yesScale=1,run=true,noCount=0;
+
+function heart(t){
+const s=12;
+return{
+x:s*16*Math.pow(Math.sin(t),3),
+y:-s*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))
+};
+}
+
+(function animate(){
+if(!run)return;
+t+=speed;
+if(t>Math.PI*2)t=0;
+let p=heart(t);
+no.style.transform=`translate(${p.x}px,${p.y}px)`;
+requestAnimationFrame(animate);
+})();
+
+/* 🔥 Enhanced NO logic */
+function escape(){
+speed=.09;
+yesScale+=.12;
+yes.style.transform=`scale(${yesScale})`;
+
+noCount++;
+
+/* after 3 attempts → overlap YES */
+if(noCount>=3){
+no.style.left=yes.offsetLeft+"px";
+no.style.top=yes.offsetTop+"px";
+}
+
+/* after next → force YES */
+if(noCount>=4){
+triggerYes();
+}
+
+setTimeout(()=>speed=.015,250);
+}
+
+no.addEventListener("mouseenter",escape);
+no.addEventListener("mousedown",escape);
+no.addEventListener("touchstart",escape);
+
+/* 💥 HEART FIREWORKS */
+const canvas=document.createElement("canvas");
+document.body.appendChild(canvas);
+canvas.style.position="fixed";
+canvas.style.top=0;
+canvas.style.left=0;
+canvas.style.pointerEvents="none";
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+const ctx=canvas.getContext("2d");
+let particles=[];
+
+function heartShape(t){
+return{
+x:16*Math.pow(Math.sin(t),3),
+y:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))
+};
+}
+
+function startFireworks(){
+setInterval(()=>{
+for(let t=0;t<Math.PI*2;t+=0.25){
+let pos=heartShape(t);
+particles.push({
+x:canvas.width/2,
+y:canvas.height/2,
+vx:pos.x,
+vy:pos.y,
+life:80
+});
+}
+},700);
+
+animateFireworks();
+}
+
+function animateFireworks(){
+requestAnimationFrame(animateFireworks);
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,i)=>{
+p.x+=p.vx;
+p.y+=p.vy;
+p.life--;
+
+ctx.fillStyle="rgba(255,50,100,0.8)";
+ctx.fillRect(p.x,p.y,3,3);
+
+if(p.life<=0) particles.splice(i,1);
+});
+}
+
+
+
+/* YES */
+function triggerYes(){
+run=false;
+document.getElementById("msg").style.display="block";
+yes.style.display="none";
+no.style.display="none";
+document.getElementById("music").play();
+
+/* 💥 fireworks start */
+startFireworks();
+}
+
+yes.onclick=triggerYes;
+
+</script>
+
+</body>
+</html>
